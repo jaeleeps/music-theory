@@ -174,6 +174,6 @@ Do this in your reasoning, every time, before the ABC goes into the template:
 1. **Spell the pitches in words first** in scientific pitch notation, voice by voice (e.g. "S: D5 E♭5 D5 | C5 | B♭4"). Check the music itself at this stage: voice leading, chord members, ranges.
 2. **Translate to ABC** using the octave table, and re-check every octave mark. Bass and tenor parts usually need commas.
 3. **Check accidentals against the key signature.** Is any note affected by the key signature that should not be? Is an accidental still active later in the same bar?
-4. **Count every bar in every voice** against `M:` and `L:`.
+4. **Count every bar in every voice** against `M:` and `L:`. For more than a few bars, save the ABC and run `python3 scripts/check_abc.py file.abc`. It lists every bar that doesn't fit, and a tuplet still open at a bar line.
 5. **Check that the voices line up**: the same number of bars, and simultaneous notes at the same beat.
 6. Also show the pitches in text under the staff (`<p class="notes">`), so the student can check the notation and you can both talk about specific notes.

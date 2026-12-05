@@ -39,7 +39,7 @@ Draw a staff whenever pitch, rhythm or voicing matters: chords, progressions, vo
 **How**
 1. Read `references/abc-notation.md`.
 2. Spell the music in words first, voice by voice, in scientific pitch notation (C4 = middle C). Check the music itself at this stage, before thinking about notation.
-3. Write the ABC and run the pre-render checklist in abc-notation.md section 10 (octaves, key signature and accidentals, bar totals, voice alignment).
+3. Write the ABC and run the pre-render checklist in abc-notation.md section 10 (octaves, key signature and accidentals, bar totals, voice alignment). `scripts/check_abc.py` adds up the bars for you.
 4. Build an HTML artifact from `assets/score.html`. Keep its `<head>`, styles and scripts exactly as they are. Replace `TITLE` and `INTRO`, and use one `<section class="example">` per example: a title, a caption saying what to notice, the ABC inside the `text/vnd.abc` script element, and the pitches in text in `<p class="notes">`. Put several related examples in one artifact. When the student asks for a change, update the same artifact instead of making a new one.
 5. Tell the student that the page has a **Play** button and that a red warning box means a notation error. If they report a warning or something that looks wrong, fix the ABC.
 
