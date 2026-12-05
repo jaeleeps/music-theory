@@ -46,6 +46,10 @@ The path is relative to this skill's folder. Uploaded files are wherever the env
    python3 scripts/zoom.py photo.jpg --out crops/ --corners 0.15,0.18 0.86,0.20 0.92,0.82 0.08,0.79 --flatten
    python3 scripts/zoom.py crops/page.png --out crops/ --box 0,0,0.5,0.5   # later crops: start from the cleaned page
    ```
+   **Photos of a page in an open book: add `--book`.** It cuts away the facing page at the fold, and straightens staff lines that curl up toward the spine (it needs numpy). It prints what it changed; a page with no facing page and straight lines comes back as it was. Use it with or without `--corners`:
+   ```bash
+   python3 scripts/zoom.py photo.jpg --out crops/ --book
+   ```
    Look at `crops/page.png` to check that the whole page is inside the corners and the staff lines run straight. Every run prints the **staff spacing** (the distance between two staff lines) and enlarges the crops to make it about 40 px. If it warns that the spacing is too small, or finds no staff lines even after straightening, ask for a closer photo of one system at a time. Enlarging can't recover detail the photo doesn't have.
 4. **Work in small chunks**: 2–4 bars at a time, staff by staff. For each note, decide the line or space, then apply the clef, then the key signature, then any accidental earlier in the same bar.
 5. **Count every bar** against the meter. A bar that doesn't add up has a rhythm error. Don't count by eye: write the ABC to a file and run `python3 scripts/check_abc.py answer.abc`, which adds up every bar of every voice and lists the ones that don't fit. Fix each one by looking at the crop again, then run it again until it reports no errors.

@@ -70,7 +70,7 @@ In claude.ai, examples appear as an artifact with the staves and a Play button. 
 - **Score pages**: when Claude draws an example, it builds an HTML artifact from `assets/score.html`. In your browser, that page loads the open-source abcjs library from `cdnjs.cloudflare.com` to draw the notation, and plays sound with your browser's built-in Web Audio. It sends nothing you type anywhere.
 - **Three helper scripts**, which Claude runs only on a file you give it or one it wrote, in its code-execution sandbox:
   - `scripts/read_musicxml.py` reads a MusicXML file and prints its notes as text. It uses only Python's standard library.
-  - `scripts/zoom.py` saves enlarged crops of a score image, after optionally straightening the page and evening out the light. It uses Pillow, and numpy when present.
+  - `scripts/zoom.py` saves enlarged crops of a score image, after optionally straightening the page, cutting away a book's facing page and flattening its curled staff lines (`scripts/book.py`), and evening out the light. It uses Pillow, and numpy when present (`--book` needs it).
   - `scripts/check_abc.py` adds up every bar of an ABC transcription and lists the bars that don't fit the meter. It uses only Python's standard library.
 
   None of the scripts makes network requests or changes any file except the crops and cleaned page `zoom.py` writes.
@@ -89,6 +89,7 @@ The `evals/` test suite isn't part of normal use. It runs only when a maintainer
   - `assets/score.html`: the page template that draws and plays the examples.
   - `scripts/read_musicxml.py`: prints the notes of a MusicXML score as text (standard library only).
   - `scripts/zoom.py`: straightens and evens out a score photo, then cuts it into enlarged crops for reading (Pillow).
+  - `scripts/book.py`: used by `zoom.py --book`: cuts a book photo at the fold and straightens lines curled by the spine (numpy; a port of music-web's photo preparation).
   - `scripts/check_abc.py`: lists the bars of an ABC tune that don't add up to the meter (standard library only).
   - `references/score-input.md`: how to read scores the student sends (MusicXML, `.mtext`, PDF, photo), including the transcription procedure.
   - `references/mtext.md`: the `.mtext` plain-text score format, and how to draw it as ABC.

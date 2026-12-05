@@ -18,8 +18,19 @@ Phone photos:
                                                                 # fractions of the picture, or pixels)
     python3 zoom.py crops/page.png --out crops/ --box 0,0,0.5,0.5   # re-check a region of the cleaned page
 
---corners and --flatten save the cleaned page as page.png in the --out folder;
-use it as the input for later --box crops instead of cleaning the photo again.
+Book photos (a page photographed in an open book):
+
+    python3 zoom.py page.jpg --out crops/ --book                # cut away the facing page, straighten
+                                                                # staff lines that curl toward the spine
+
+--book needs numpy. It finds the fold between the pages from where the staff
+lines stop, and how far each line climbs out of the gutter, and undoes both;
+a page with no facing page and straight lines comes back as it was. It is
+book.py, a port of the music-web server's photo preparation.
+
+--corners, --book and --flatten save the cleaned page as page.png in the --out
+folder (in that order, when combined); use it as the input for later --box
+crops instead of cleaning the photo again.
 
 Every run prints the staff spacing it measured (the distance between two staff
 lines). Crops are enlarged so that spacing is about 40 px, which is easy to
@@ -196,6 +207,7 @@ def main():
     ap.add_argument("--box", help="single region as fractions: left,top,right,bottom")
     ap.add_argument("--scale", type=float, help="enlargement factor (default: from the staff spacing, else 3)")
     ap.add_argument("--corners", nargs=4, metavar="X,Y", help="page corners to straighten: TL TR BR BL")
+    ap.add_argument("--book", action="store_true", help="cut away a facing page and straighten lines curled by the spine (needs numpy)")
     ap.add_argument("--flatten", action="store_true", help="even out shadows and uneven light (it also makes paper grain stronger)")
     args = ap.parse_args()
 
@@ -208,15 +220,33 @@ def main():
     # The cleaned page is saved too, so the corners and the lighting can be checked by eye.
     if args.corners:
         img = straighten(img, parse_corners(args.corners, *img.size))
+    if args.book:
+        if np is None:
+            sys.exit("--book needs numpy (pip install numpy). Without it, crop the photo to the page with --corners instead.")
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import book
+        page, cut, bend = book.prepare(np.asarray(img))
+        img = Image.fromarray(page)
+        print("facing page: " + (f"cut away (kept columns {cut[0]}-{cut[1]})" if cut else "none found"))
+        print("curled lines: " + (f"straightened (they bent by up to {bend:.0f} px)" if bend else "none found"))
     if args.flatten:
         img = flatten(img)
-    if args.corners or args.flatten:
+    if args.corners or args.book or args.flatten:
         page = os.path.join(args.out, "page.png")
         img.save(page)
         print(f"{page}  (cleaned page, {img.width}x{img.height})")
 
     W, H = img.size
-    spacing = staff_spacing(img)
+    spacing = None
+    if np is not None:
+        # book.py finds the lines as thin rows of ink, strip by strip. On 50 sample
+        # pictures it agreed with the darkness profile on 44, and found the spacing
+        # where the profile found none (4) or half of it (dense music, 1).
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import book
+        spacing = book.staff_spacing(np.asarray(img))
+    if spacing is None:
+        spacing = staff_spacing(img)
     scale = args.scale
     if spacing:
         print(f"staff spacing about {spacing:.0f} px")
