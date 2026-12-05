@@ -68,11 +68,12 @@ In claude.ai, examples appear as an artifact with the staves and a Play button. 
 
 - **Instructions and references**: Markdown files that Claude reads (`SKILL.md`, `references/`).
 - **Score pages**: when Claude draws an example, it builds an HTML artifact from `assets/score.html`. In your browser, that page loads the open-source abcjs library from `cdnjs.cloudflare.com` to draw the notation, and plays sound with your browser's built-in Web Audio. It sends nothing you type anywhere.
-- **Two helper scripts**, which Claude runs only on a file you give it, in its code-execution sandbox:
+- **Three helper scripts**, which Claude runs only on a file you give it or one it wrote, in its code-execution sandbox:
   - `scripts/read_musicxml.py` reads a MusicXML file and prints its notes as text. It uses only Python's standard library.
   - `scripts/zoom.py` saves enlarged crops of a score image, after optionally straightening the page and evening out the light. It uses Pillow, and numpy when present.
+  - `scripts/check_abc.py` adds up every bar of an ABC transcription and lists the bars that don't fit the meter. It uses only Python's standard library.
 
-  Neither script makes network requests or changes any file except the crops and cleaned page it writes.
+  None of the scripts makes network requests or changes any file except the crops and cleaned page `zoom.py` writes.
 - **No hooks, MCP servers, telemetry, or data collection.** See [PRIVACY.md](PRIVACY.md).
 
 The `evals/` test suite isn't part of normal use. It runs only when a maintainer starts it by hand.
@@ -88,6 +89,7 @@ The `evals/` test suite isn't part of normal use. It runs only when a maintainer
   - `assets/score.html`: the page template that draws and plays the examples.
   - `scripts/read_musicxml.py`: prints the notes of a MusicXML score as text (standard library only).
   - `scripts/zoom.py`: straightens and evens out a score photo, then cuts it into enlarged crops for reading (Pillow).
+  - `scripts/check_abc.py`: lists the bars of an ABC tune that don't add up to the meter (standard library only).
   - `references/score-input.md`: how to read scores the student sends (MusicXML, `.mtext`, PDF, photo), including the transcription procedure.
   - `references/mtext.md`: the `.mtext` plain-text score format, and how to draw it as ABC.
 - `.claude-plugin/`: the Claude Code plugin and marketplace manifests.
