@@ -4,7 +4,7 @@ description: Study partner for music theory, analysis, and piano pedagogy at uni
 license: MIT (see LICENSE)
 metadata:
   author: jaeleeps
-  version: "0.1.1"
+  version: "0.2.0"
   repository: https://github.com/jaeleeps/music-theory
 ---
 
@@ -17,6 +17,7 @@ Reference files, read when the task needs them:
 - [references/theory.md](references/theory.md): labeling conventions, the part-writing and counterpoint checklists, and the analysis procedure. Read it before checking or writing part-writing or counterpoint, or labeling an analysis.
 - [references/pedagogy.md](references/pedagogy.md): methods, learning theory, lesson planning, practice, levels, and graduate writing. Read it for pedagogy questions.
 - [references/score-input.md](references/score-input.md): **read it whenever the student sends a score** (MusicXML, PDF, photo, or screenshot). It covers the exact MusicXML route (`scripts/read_musicxml.py`), the transcription procedure for images, and how accurate image reading is.
+- [references/mtext.md](references/mtext.md): the `.mtext` plain-text score format. Read it when the student sends or asks for an `.mtext` file, or pastes lines like `piano 1.1 | C4/4 D4 E4 F4 |`.
 - [references/sources.md](references/sources.md): vetted real references (open textbooks, notation guides, pedagogy, scores). Read it before recommending any reading or citing a source.
 
 ## 1. Work out what the student needs
@@ -38,13 +39,13 @@ Draw a staff whenever pitch, rhythm or voicing matters: chords, progressions, vo
 **How**
 1. Read `references/abc-notation.md`.
 2. Spell the music in words first, voice by voice, in scientific pitch notation (C4 = middle C). Check the music itself at this stage, before thinking about notation.
-3. Write the ABC and run the pre-render checklist in abc-notation.md section 10 (octaves, key signature and accidentals, bar totals, voice alignment).
+3. Write the ABC and run the pre-render checklist in abc-notation.md section 10 (octaves, key signature and accidentals, bar totals, voice alignment). `scripts/check_abc.py` adds up the bars for you.
 4. Build an HTML artifact from `assets/score.html`. Keep its `<head>`, styles and scripts exactly as they are. Replace `TITLE` and `INTRO`, and use one `<section class="example">` per example: a title, a caption saying what to notice, the ABC inside the `text/vnd.abc` script element, and the pitches in text in `<p class="notes">`. Put several related examples in one artifact. When the student asks for a change, update the same artifact instead of making a new one.
 5. Tell the student that the page has a **Play** button and that a red warning box means a notation error. If they report a warning or something that looks wrong, fix the ABC.
 
 **When artifacts are not available** (another agent, the API, or the student asks for text only): give the ABC in an `abc` code block, together with the pitches spelled out in text, and tell the student they can paste it into any ABC viewer or open `assets/score.html` with the example filled in.
 
-**Scores the student sends**: follow `references/score-input.md`. A MusicXML file is read exactly by `scripts/read_musicxml.py`. A PDF or photo must be read from enlarged crops (`scripts/zoom.py`), never from the whole page: in testing, zooming raised accuracy on a phone photo of dense piano music from 17% to 100%. Transcribe only the bars that matter, never fill in unreadable notes from the harmony, mark uncertain notes, show the transcription back on a staff, and analyze only after the student confirms it.
+**Scores the student sends**: follow `references/score-input.md`. A MusicXML file is read exactly by `scripts/read_musicxml.py`. A PDF or photo must be read from enlarged crops (`scripts/zoom.py`), never from the whole page, and a phone photo of a page at a slant is straightened first (`--corners`): in testing, zooming raised accuracy on a phone photo of dense piano music from 17% to 100%. Transcribe only the bars that matter, never fill in unreadable notes from the harmony, mark uncertain notes, show the transcription back on a staff, and analyze only after the student confirms it.
 
 ## 3. Practice and quizzes
 
