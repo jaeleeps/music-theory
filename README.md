@@ -51,6 +51,8 @@ npx skills add jaeleeps/music-theory -g     # every project (user scope)
 /plugin install music-theory@music-theory
 ```
 
+**Text edition**: `editions/text-only/` holds the same skill with no bundled scripts or HTML template (`/plugin install music-theory-text --marketplace jaeleeps/music-theory`). It reads photos and checks bars with code Claude writes on the spot, which is less tested; prefer the full edition above.
+
 ## Usage
 
 Ask in plain language, for example:
@@ -96,6 +98,7 @@ The `evals/` test suite isn't part of normal use. It runs only when a maintainer
 - `.claude-plugin/`: the Claude Code plugin and marketplace manifests.
 - `docs/score-reading-test.md` and `evals/score-reading/`: the blind test of reading notation from images, with its scripts, images, answer key, and results.
 - `docs/claude-ai.md`: a step-by-step guide to using the skill in claude.ai.
+- `editions/text-only/`: the [text edition](editions/text-only/README.md), a second plugin (`music-theory-text`) with the same guidance as Markdown only, for directories that refuse scripts. Built from the main skill by `tools/build_text_edition.py`; run it after changing the skill (`--check` reports drift).
 - `.github/workflows/release.yml`: builds `music-theory.zip` and attaches it to each GitHub release. Each release also carries the same file as `music-theory.skill` (claude.ai's **Upload new version** accepts only that name), uploaded by hand for now.
 - `assets/`: the icon (PNG for listings, SVG source) and the README example image.
 - `docs/images/`: claude.ai screenshots used in the README and the guide.
