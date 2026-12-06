@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/github/license/jaeleeps/music-theory)](LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-agentskills.io-blue)](https://agentskills.io)
 
-![music-theory icon](assets/icon.png)
+![music-theory icon](.claude-plugin/icon.png)
 
 An [Agent Skill](https://agentskills.io) that works as a study partner for **music theory, analysis, and piano pedagogy** at university and conservatory level, and **draws musical examples on real staves** that you can play back.
 
@@ -33,7 +33,7 @@ Harmony examples use the same panel. Here, a four-part chorale with Roman numera
 
 ![claude.ai Upload a skill dialog, with a drop zone for the skill file and a security scan that runs on upload](docs/images/claude-ai-upload.png)
 
-![The music-theory skill installed in claude.ai, switched on, with its SKILL.md, references, scripts, and assets listed](docs/images/claude-ai-installed.png)
+![The music-theory skill installed in claude.ai, with its SKILL.md, references, scripts, and assets listed](docs/images/claude-ai-installed.png)
 
 See the [claude.ai guide](docs/claude-ai.md) for Team and Enterprise plans, example prompts, building the zip yourself, updating to a new version, and troubleshooting.
 
