@@ -86,7 +86,9 @@ Notes marked uncertain are wrong much more often than the rest, so check those f
 
 ## Updating to a new version
 
-Open [Customize → Skills](https://claude.ai/customize/skills), turn **music-theory** off, click **…** → **Delete**, and then upload the new zip as in step 3.
+Download **`music-theory.skill`** from the [latest release](https://github.com/jaeleeps/music-theory/releases/latest). It is the same skill as the zip, under the name claude.ai's update dialog accepts (it turns down a `.zip`). Then, in [Customize → Skills](https://claude.ai/customize/skills) (in newer versions of claude.ai, **Plugins**), click **…** next to **music-theory** → **Upload new version**, choose `music-theory.skill`, and click **Upload**. The old version stays in the skill's version history.
+
+If your claude.ai has no **Upload new version**, turn **music-theory** off, click **…** → **Delete**, and upload the new zip as in step 3.
 
 ## If something doesn't work
 
