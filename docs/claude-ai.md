@@ -31,9 +31,9 @@ cd skills && zip -r ../music-theory.zip music-theory
 
    ![claude.ai Upload a skill dialog, with a drop zone for the skill file and a security scan that runs on upload](images/claude-ai-upload.png)
 
-4. The skill opens on its own page. Make sure the switch at the top right is on. The **Contents** tab lists the skill's files, and **Try in chat** starts a chat with it.
+4. The skill opens on its own page. Make sure it is switched on (in newer versions of claude.ai it shows **Added**). The **Files** tab (**Contents** in older versions) lists the skill's files.
 
-   ![The music-theory skill installed in claude.ai, switched on, with its SKILL.md, references, scripts, and assets listed](images/claude-ai-installed.png)
+   ![The music-theory skill installed in claude.ai, with its SKILL.md, references, scripts, and assets listed](images/claude-ai-installed.png)
 
 ## 4. Use it
 
