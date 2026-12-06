@@ -155,7 +155,7 @@ An annotation is a quoted string placed just before a note. `"_text"` goes below
 | Wanted | Not supported | Use instead |
 |---|---|---|
 | Pedal marks | `!ped!`, `!ped-up!` | annotations `"_Ped."` and `"_*"` |
-| Ottava line | `!8va(!` … `!8va)!` | write the real pitches with ledger lines, or the annotation `"^8va"` plus a caption |
+| Ottava line | `!8va(!` … `!8va)!` | write the notes as they sound, with ledger lines, so Play sounds them at the right pitch; say in the caption that they are under an 8va line. Never write them as printed with an `"^8va"` annotation: Play would sound them an octave off |
 | *fp* | `!fp!` | the annotation `"_fp"` |
 | Inverted turn | `!invertedturn!`, `!turnx!` (**no warning, nothing drawn**) | write the notes out, or a caption |
 | Tremolo between two notes | `!trem1!`–`!trem4!` (**no warning, nothing drawn**) | write the notes out, or a caption ("measured tremolo between C and E") |

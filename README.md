@@ -96,7 +96,7 @@ The `evals/` test suite isn't part of normal use. It runs only when a maintainer
 - `.claude-plugin/`: the Claude Code plugin and marketplace manifests.
 - `docs/score-reading-test.md` and `evals/score-reading/`: the blind test of reading notation from images, with its scripts, images, answer key, and results.
 - `docs/claude-ai.md`: a step-by-step guide to using the skill in claude.ai.
-- `.github/workflows/release.yml`: builds `music-theory.zip` and attaches it to each GitHub release.
+- `.github/workflows/release.yml`: builds `music-theory.zip` and attaches it to each GitHub release. Each release also carries the same file as `music-theory.skill` (claude.ai's **Upload new version** accepts only that name), uploaded by hand for now.
 - `assets/`: the icon (PNG for listings, SVG source) and the README example image.
 - `docs/images/`: claude.ai screenshots used in the README and the guide.
 - `PRIVACY.md`: privacy policy.
