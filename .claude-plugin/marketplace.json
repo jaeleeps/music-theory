@@ -14,6 +14,12 @@
       "source": "./",
       "description": "Study music theory, analysis, and piano pedagogy, with examples drawn on real staves.",
       "category": "education"
+    },
+    {
+      "name": "music-theory-text",
+      "source": "./editions/text-only",
+      "description": "The same study partner as text only, with no bundled scripts.",
+      "category": "education"
     }
   ]
 }
